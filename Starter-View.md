@@ -4,6 +4,7 @@ These templates currently include:
  - `update-button`, a card that can be clicked to update all templates on every dashboard
  - `nav-item`, a very basic usage of button using template data to link to a custom location
  - `nav-bar`, a very basic template that utilizes two templates in itself
+ - `status-sunset`, a very basic entity card that shows the next time the sun will set
 
 The yaml is as follows
 ```yaml
@@ -68,4 +69,14 @@ views:
             show_state: false
             hold_action:
               action: none
+  - theme: Backend-selected
+    title: 'Status: Sunset'
+    path: status-sunset
+    badges: []
+    cards:
+      - type: entity
+        entity: sun.sun
+        attribute: next_setting
+        name: Next Sun Setting
+
 ```
