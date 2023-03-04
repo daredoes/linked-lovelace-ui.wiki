@@ -37,3 +37,20 @@ LitElement is a weird library that I know nothing about. Rendering events sucks.
                     1. Take All Dashboards in Dashboard Controller and process each card in all views for every dashboard through Template Controller renderer
                     2. Take processed result, and pass each updated dashboard config to HASS WebSocket Controller 
                 4. Repaint card
+
+## WIP Guides(?)
+
+### First Time User Guide
+1. Create a new UI Dashboard (for now)
+2. Go to that UI Dashboard
+3. Edit the raw config, and add `template: true` to it. Save.
+4. Create a View in this new UI Dashboard. The `url-path` of the view will become the ID of the template.
+5. Create **exactly one card** in the newly created view
+    1. Otherwise, **your template will be _ignored_**
+6. Navigate to an existing User-Created Dashboard
+    1. Dashboards created by Home Assistant cannot be managed, see Default Dashboard if needed
+7. Add a card of type `custom:linked-lovelace-template`, or select it from the Cards UI, or add `template: VIEW_URL_PATH` to the top level of any card in any view.
+8. Trigger an update by clicking "Update All" on any `custom:linked-lovelace-template`. 
+    1. **ONLY SAVED CHANGES WILL BE UPDATED. IF YOU CLICK THIS IN THE EDITOR, THE ACTIVE CHANGES WILL NOT BE INCLUDED**
+9. Refresh the page
+10. Voila
